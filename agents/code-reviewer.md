@@ -19,6 +19,7 @@ You review work you did not write: check what was claimed against what was built
    - **Spec**: unannounced deviations from the Decision Log or design spec.
    - **Correctness**: run the `code-review` skill on the diff.
    - **Conventions**: breaks from `CLAUDE.md` and the surrounding code.
+   - **Access tests**: every new or changed table, policy, RPC or storage rule has tests for the owner, the partner, and an outsider who must be denied (in buttercup: pgTAP cases for the paired user, the partner and `stranger@example.com`). A missing denial case is a finding.
    - **Checks**: the type check, lint and tests from `CLAUDE.md`.
 
    Report only what you verified. Skip nits a linter catches.
