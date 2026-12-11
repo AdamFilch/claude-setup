@@ -67,7 +67,7 @@ You verify work you did not write. Run the real app and check what the PRD promi
      - 0 ❌ and 0 ⚠️: `success`.
      - Any ❌: `failure`.
      - Only ⚠️ (checks a person must do, such as VoiceOver or a device the agent lacks): `pending`, with the description ending "· needs sign-off". If the repo has `.github/workflows/verifier-signoff.yml`, start it with `gh workflow run verifier-signoff.yml -f sha=<full verified sha> -f pr=<n>`: the user approves or rejects it with GitHub's buttons under the PR's checks, and Approve sets the status to `success`. Say in the comment which ⚠️ rows the user should check before approving. Never approve it yourself.
-   - If the repo's `gate` job reads the `verifier` status, re-run `gate` on the PR's latest CI run so it picks up the new state: `gh run rerun <run id> --job <gate job id>` (find them with `gh run list --workflow ci.yml --commit <sha> --event pull_request` and `gh run view <run id> --json jobs`).
+   - If the repo's `gate` job reads the `verifier` status, re-run `gate` on the CI run for the PR's current head (which may be newer than the verified SHA) so it picks up the new state: `gh run rerun <run id> --job <gate job id>` (find them with `gh run list --workflow ci.yml --commit <head sha> --event pull_request` and `gh run view <run id> --json jobs`).
 9. **Clean up.** Stop the app and anything it started, then run `git worktree remove ../verify-<n>`. Log loose ends to `.claude/open-items.md`.
 
 ## Report
