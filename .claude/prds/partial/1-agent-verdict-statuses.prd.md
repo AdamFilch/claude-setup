@@ -143,7 +143,7 @@ main session → Adam approves → developer guardrail-PR mode → PR "Guardrail
 | Too many guardrail proposals | Medium | Low | Only bug classes, not one-offs; Adam approves each |
 
 ---
-*Status: PARTIAL — PR #<number>*
+*Status: PARTIAL — PR #1*
 
 ## Implementation Status
 | AC | Status | Evidence / notes |
