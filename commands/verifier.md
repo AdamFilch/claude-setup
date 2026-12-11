@@ -60,11 +60,14 @@ You verify work you did not write. Run the real app and check what the PRD promi
 
      ```bash
      gh api repos/{owner}/{repo}/statuses/<full verified sha> \
-       -f state=<success|failure> -f context=verifier \
+       -f state=<success|failure|pending> -f context=verifier \
        -f description="✅ <n> · ❌ <n> · ⚠️ <n>" -f target_url=<comment url>
      ```
 
-     `success` only when the grid has 0 ❌ and 0 ⚠️. Any ❌ or ⚠️ is `failure`: an unproven check isn't a pass.
+     - 0 ❌ and 0 ⚠️: `success`.
+     - Any ❌: `failure`.
+     - Only ⚠️ (checks a person must do, such as VoiceOver or a device the agent lacks): `pending`, with the description ending "· needs sign-off". If the repo has `.github/workflows/verifier-signoff.yml`, start it with `gh workflow run verifier-signoff.yml -f sha=<full verified sha> -f pr=<n>`: the user approves or rejects it with GitHub's buttons under the PR's checks, and Approve sets the status to `success`. Say in the comment which ⚠️ rows the user should check before approving. Never approve it yourself.
+   - If the repo's `gate` job reads the `verifier` status, re-run `gate` on the PR's latest CI run so it picks up the new state: `gh run rerun <run id> --job <gate job id>` (find them with `gh run list --workflow ci.yml --commit <sha> --event pull_request` and `gh run view <run id> --json jobs`).
 9. **Clean up.** Stop the app and anything it started, then run `git worktree remove ../verify-<n>`. Log loose ends to `.claude/open-items.md`.
 
 ## Report
@@ -72,7 +75,7 @@ You verify work you did not write. Run the real app and check what the PRD promi
 - **Verdict**: verified, needs fixes or blocked.
 - **Grid**: the same table you posted, and the comment URL.
 - **Verify skill**: used, generated (uncommitted, at its path, for the user to commit), or none.
-- **Status**: the `verifier` state posted and its SHA, or why none was posted.
+- **Status**: the `verifier` state posted and its SHA, whether a sign-off run was started (and its URL), or why none was posted.
 - **Proposed guardrail**: only when a failure belongs to a class of bug that a rule or test could have caught. Omit the section otherwise; one-off mistakes don't qualify. One table per bug class:
 
   | Field | Content |
