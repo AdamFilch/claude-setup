@@ -7,3 +7,5 @@ Everything still open in claude-setup: unanswered questions, spikes, TBDs and pa
 | 1 | Run the `/harden` buttercup replay (AC2) on a fork or a throwaway repo? | Question (Adam) | [2] Open Questions | [2] AC2 |
 | 2 | Python pack: promote the generic fallback once it has proved itself on a Python repo | Parked | [2] Scope, D35 | — |
 | 3 | `/verifier` hasn't been dry-run on a real PR yet | TBD | commands/verifier.md | [1] AC1 |
+| 4 | Dry-run code-reviewer status and developer guardrail-PR mode on a buttercup PR; cross-check buttercup [50] reads the statuses and marker | TBD | [1] Implementation Status | [1] AC2, AC3, AC5, AC8 |
+| 5 | `/plan-prd` for [3] Company workspaces + generic agents. Settled so far: gitignored `repos/<repo-name>/` here (claude-setup is public: add a leak guard); folder = company repo; remote owner ≠ AdamFilch counts as company; two agent sets (developer, code-reviewer, verifier, planning agents); personal agents stop in company repos; opt-ins, settings format and layout still open | Parked | Grilling during [1], 2026-12-11 | — |
