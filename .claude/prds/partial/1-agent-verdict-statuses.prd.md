@@ -120,10 +120,10 @@ main session → Adam approves → developer guardrail-PR mode → PR "Guardrail
 - [ ] AC1: `/verifier` on a buttercup PR finds `.claude/skills/verify/`, posts a comment with `<!-- verifier-report sha=<full sha> -->`, and posts status `verifier` on that SHA. The status is `failure` when the grid has any ❌ or ⚠️.
 - [ ] AC2: A rerun on the same PR edits the same comment (same comment id) and re-posts the status.
 - [ ] AC3: `code-reviewer` posts status `code-review` on the reviewed SHA, matching its verdict, and makes no other GitHub writes.
-- [ ] AC4: Both reports include a Proposed guardrail section in the shared format when they found a bug class, and omit it otherwise.
+- [x] AC4: Both reports include a Proposed guardrail section in the shared format when they found a bug class, and omit it otherwise.
 - [ ] AC5: Given one rule spec, the developer agent in guardrail-PR mode opens one PR that adds the rule, baselines existing violations, and shows the rule failing on a canary.
-- [ ] AC6: The developer agent's instructions forbid suppression comments, guardrail edits outside guardrail-PR mode, and weakening checks.
-- [ ] AC7: `gh pr merge` is denied in any repo session.
+- [x] AC6: The developer agent's instructions forbid suppression comments, guardrail edits outside guardrail-PR mode, and weakening checks.
+- [x] AC7: `gh pr merge` is denied in any repo session.
 - [ ] AC8: buttercup [50]'s auto-merge reads these statuses and the comment marker unchanged (cross-checked against its Overview).
 
 ## Required Changes
@@ -143,4 +143,21 @@ main session → Adam approves → developer guardrail-PR mode → PR "Guardrail
 | Too many guardrail proposals | Medium | Low | Only bug classes, not one-offs; Adam approves each |
 
 ---
-*Status: READY — ticket [1]*
+*Status: PARTIAL — PR #<number>*
+
+## Implementation Status
+| AC | Status | Evidence / notes |
+|---|---|---|
+| AC1 | ⚠️ unverified | Lookup glob `verify*`, `sha=` marker and `verifier` status are in `commands/verifier.md`; no buttercup PR run yet |
+| AC2 | ⚠️ unverified | Prefix match `contains("<!-- verifier-report")` finds both old and new markers (jq check); live rerun not done |
+| AC3 | ⚠️ unverified | Step 4 and the hard-rule exception are in `agents/code-reviewer.md`; not run on a PR |
+| AC4 | ✅ done | Proposed guardrail section, shared 4-field table, omitted when none: both reports |
+| AC5 | ⚠️ unverified | Guardrail-PR mode is in `agents/developer.md`; not run on a rule spec |
+| AC6 | ✅ done | "Hard rules (every mode)" block at the top of `agents/developer.md` |
+| AC7 | ✅ done | `gh pr merge --help` → "Permission to use Bash … has been denied" |
+| AC8 | ⚠️ unverified | buttercup [50] is not in this repo to cross-check |
+
+### Needs attention
+- Run `/verifier` and code-reviewer on a buttercup PR (open-items #3, #4).
+- Run developer guardrail-PR mode on one approved proposal.
+- Cross-check buttercup [50]'s Overview against the `verifier`/`code-review` contexts and the `sha=` marker.

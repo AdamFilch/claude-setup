@@ -9,7 +9,11 @@
     "ANTHROPIC_CUSTOM_MODEL_OPTION_SUPPORTED_CAPABILITIES": "effort,max_effort,xhigh_effort,thinking,adaptive_thinking,interleaved_thinking"
   },
   "permissions": {
-    "defaultMode": "plan"
+    "defaultMode": "plan",
+    "deny": [
+      "Bash(gh pr merge*)",
+      "Bash(gh api *pulls/*/merge*)"
+    ]
   },
   "hooks": {
     "PreToolUse": [
