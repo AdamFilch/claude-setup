@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram id="GqXIk5EUEQ9znJW9pSdE" name="Page-1">
-        <mxGraphModel dx="653" dy="643" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="1070" dy="1054" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -24,7 +24,7 @@
                 <mxCell id="TK1IRbdCUPP_l25n2YBK-19" edge="1" parent="1" source="TK1IRbdCUPP_l25n2YBK-5" style="edgeStyle=none;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="TK1IRbdCUPP_l25n2YBK-6">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="TK1IRbdCUPP_l25n2YBK-5" parent="1" style="whiteSpace=wrap;html=1;" value="Code Review" vertex="1">
+                <mxCell id="TK1IRbdCUPP_l25n2YBK-5" parent="1" style="whiteSpace=wrap;html=1;" value="Verifier" vertex="1">
                     <mxGeometry height="60" width="120" x="260" y="420" as="geometry"/>
                 </mxCell>
                 <mxCell id="TK1IRbdCUPP_l25n2YBK-24" edge="1" parent="1" source="TK1IRbdCUPP_l25n2YBK-6" style="edgeStyle=none;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="TK1IRbdCUPP_l25n2YBK-22">
@@ -36,7 +36,7 @@
                 <mxCell id="TK1IRbdCUPP_l25n2YBK-29" edge="1" parent="1" source="TK1IRbdCUPP_l25n2YBK-6" style="edgeStyle=none;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="TK1IRbdCUPP_l25n2YBK-28">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="TK1IRbdCUPP_l25n2YBK-6" parent="1" style="whiteSpace=wrap;html=1;" value="Verifier" vertex="1">
+                <mxCell id="TK1IRbdCUPP_l25n2YBK-6" parent="1" style="whiteSpace=wrap;html=1;" value="Code Review" vertex="1">
                     <mxGeometry height="60" width="120" x="260" y="540" as="geometry"/>
                 </mxCell>
                 <mxCell id="TK1IRbdCUPP_l25n2YBK-7" parent="1" style="whiteSpace=wrap;html=1;" value="CI/CD" vertex="1">
@@ -58,10 +58,25 @@
                     <mxGeometry height="30" width="140" x="270" y="220" as="geometry"/>
                 </mxCell>
                 <mxCell id="TK1IRbdCUPP_l25n2YBK-18" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Once completed pass for code review. Posts a comment in PR of status" vertex="1">
-                    <mxGeometry height="30" width="120" x="390" y="440" as="geometry"/>
+                    <mxGeometry height="30" width="120" x="395" y="555" as="geometry"/>
                 </mxCell>
                 <mxCell id="TK1IRbdCUPP_l25n2YBK-21" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Verifies that the ACs are checked off. This is the proving stage" vertex="1">
-                    <mxGeometry height="30" width="130" x="390" y="555" as="geometry"/>
+                    <mxGeometry height="30" width="130" x="390" y="435" as="geometry"/>
+                </mxCell>
+                <mxCell id="E1WkYZx_MTPnI0elvt-D-1" edge="1" parent="1" source="TK1IRbdCUPP_l25n2YBK-22" style="edgeStyle=none;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="TK1IRbdCUPP_l25n2YBK-27">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E1WkYZx_MTPnI0elvt-D-2" edge="1" parent="1" source="TK1IRbdCUPP_l25n2YBK-22" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;">
+                    <mxGeometry relative="1" x="0.0675" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="460" y="770"/>
+                            <mxPoint x="620" y="730"/>
+                            <mxPoint x="620" y="510"/>
+                            <mxPoint x="630" y="320"/>
+                            <mxPoint x="550" y="320"/>
+                        </Array>
+                        <mxPoint x="380.16666666666674" y="320.0000000000001" as="targetPoint"/>
+                    </mxGeometry>
                 </mxCell>
                 <mxCell id="TK1IRbdCUPP_l25n2YBK-22" parent="1" style="whiteSpace=wrap;html=1;" value="if warning due to inability to test effectively then let a human decide" vertex="1">
                     <mxGeometry height="60" width="120" x="260" y="660" as="geometry"/>
@@ -79,6 +94,9 @@
                 </mxCell>
                 <mxCell id="TK1IRbdCUPP_l25n2YBK-27" parent="1" style="whiteSpace=wrap;html=1;" value="" vertex="1">
                     <mxGeometry height="60" width="120" x="270" y="770" as="geometry"/>
+                </mxCell>
+                <mxCell id="E1WkYZx_MTPnI0elvt-D-3" edge="1" parent="1" source="TK1IRbdCUPP_l25n2YBK-28" style="edgeStyle=none;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="TK1IRbdCUPP_l25n2YBK-27">
+                    <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
                 <mxCell id="TK1IRbdCUPP_l25n2YBK-28" parent="1" style="whiteSpace=wrap;html=1;" value="No warnings no errors all green" vertex="1">
                     <mxGeometry height="60" width="120" x="100" y="660" as="geometry"/>

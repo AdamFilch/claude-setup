@@ -152,12 +152,12 @@ End with:
 - **Features catalog**: entries added or updated with their new status, gaps closed, or why the step was skipped.
 - **Acceptance criteria**: each one marked ✅ / ❌ / ⚠️ with one line of evidence.
 - **Files changed**: paths with a one-line purpose each.
-- **Next**: `git checkout <branch>` to test it, and run the code-reviewer agent on the PR.
+- **Next**: `git checkout <branch>` to test it, and run the verifier and the code-reviewer agent on the PR.
 - **Follow-ups for the user**: anything they must do (e.g. reset data, approve a decision), and anything out of scope you noticed.
 
-## Fix-up mode (after a code review)
+## Fix-up mode (after a code review, verifier run or CI failure)
 
-Use this instead of steps 2–9 when you are given a code-reviewer report or asked to fix review findings on a PR.
+Use this instead of steps 2–9 when you are given a code-reviewer report, a verifier grid or failing CI checks, or asked to fix findings on a PR. Treat each ❌ verifier row and each failing CI check as a finding.
 
 1. Check out the PR's branch and pull it. Read the review report and the PRD.
 2. In your plan, list every finding you will fix. Raise any finding you disagree with or find unclear (see No guessing); don't silently skip it.
@@ -165,7 +165,7 @@ Use this instead of steps 2–9 when you are given a code-reviewer report or ask
 4. Invoke the `simplify` skill on the branch's diff for behaviour-preserving cleanup, and commit it separately.
 5. Re-run step 5's checks, and re-verify every acceptance criterion the fixes touched.
 6. Push to the same branch. Update the PR body's acceptance criteria table and Follow-ups if anything changed. If every criterion is now ✅ and the PRD is in `partial/`, move it to `completed/` as in step 6. Remove your worktree as in step 8.
-7. Report each finding as fixed or raised (with why), the cleanup commit, and the check results, and end with **Next**: re-run the code-reviewer agent on the PR.
+7. Report each finding as fixed or raised (with why), the cleanup commit, the new head SHA, and the check results, and end with **Next**: re-run the verifier and the code-reviewer agent on the PR.
 
 ## Guardrail-PR mode (one approved rule)
 
