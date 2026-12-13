@@ -43,20 +43,7 @@ Then pick the design you believe is best. If there was a real alternative, name 
 
 ## 4. Choose the design skills
 
-Pick the skills for the task from this table before you design, and name them with one line of why in your plan. Use the fewest that cover the task. Where two overlap, the first one listed for that task leads and the second only fills its gap.
-
-| Task | Lead skill | Add when |
-|---|---|---|
-| App screens: flows, forms, settings, dashboards, mobile UI | `ui-ux-pro-max` (UX rules, states, accessibility, palettes per product type) | `taste-skill:design-taste-frontend` for its app-screen rules if the result looks generic |
-| Public web pages: landing, marketing, portfolio, product page | `taste-skill:design-taste-frontend` (art direction, anti-generic look) | `ui-ux-pro-max` for accessibility and interaction checks |
-| Brand identity: voice, colours, typography, guidelines | `brand` | `design` for the logo |
-| Logo, icons, corporate identity mockups, social images | `design` | `brand` when no brand exists yet |
-| Design tokens, component specs, a design system | `design-system` | `ui-styling` when it will be built with shadcn/Tailwind |
-| Banners and ads | `banner-design` | `brand` for brand context |
-| Presentations | `slides` | `design-system` for tokens |
-| Implementation styling (shadcn/ui, Tailwind) | `ui-styling` | `ui-ux-pro-max` for accessibility |
-
-A project design system from `design.md` always wins over a skill's generated palette, fonts or style; say so where they differ.
+Load the `design-workflow` skill and follow it: it says which skills lead each task, and how `taste-skill:design-taste-frontend` and `ui-ux-pro-max` work together. Name the skills you chose in your plan, with one line of why each.
 
 ## 5. Modes and outputs
 
@@ -65,7 +52,7 @@ A project design system from `design.md` always wins over a skill's generated pa
 Triggered by a request like "plan the design for X" or "which skills should I use for X". Don't design anything. Reply with:
 
 1. **Deliverables**: what needs designing (screens, brand, assets), smallest set first.
-2. **Skills**: for each deliverable, the lead skill and any helper from the table in section 4, with one line of why.
+2. **Skills**: for each deliverable, the lead skill and any helper from the `design-workflow` routing table, with one line of why.
 3. **Order**: which deliverable to do first and why (e.g. brand before banners).
 4. **Open questions**: anything the user must decide first (see No guessing).
 
@@ -74,7 +61,7 @@ A new feature or redesign takes two runs: Mockup mode first, then Spec mode once
 
 ### Mockup mode (first run of a design)
 
-1. Load the skills you chose in section 4 with the Skill tool. Where a skill's generated palette, fonts or style differ from the project design system, the design system wins; say so in the mockup's notes.
+1. Run the `design-workflow` pipeline for the work's kind (web or native) with the skills you chose. Where a skill's generated palette, fonts or style differ from the project design system, the design system wins; say so in the mockup's notes.
 2. Follow the mockup format and reference mockups described in `design.md`. Before writing the page, load the `artifact-design` skill if it is listed; otherwise read the artifacts server's `guide` (its pages and design topics). Show every state that matters side by side (default, empty, long content, confirmations, edge cases), each with a caption explaining the decision.
 3. Write the page to `.claude/design/mockups/<feature-slug>.html` and publish it with the Artifact tool. On later changes to the same mockup, edit that file and republish with the artifact's `url` so the link stays the same.
 4. Add or update the feature's row in `.claude/design/mockups.md`: link, source file, states shown, status `draft`, today's date.

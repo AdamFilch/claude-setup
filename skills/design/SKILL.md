@@ -131,7 +131,7 @@ Load `references/slides-create.md` for the creation workflow.
 
 ## Banner Design (Built-in)
 
-22 art direction styles across social, ads, web, print. Uses the `ui-ux-pro-max` and `taste-skill:design-taste-frontend` skills; AI image generation and PNG export need the `ai-artist`, `ai-multimodal` and `chrome-devtools` skills, which are not installed (see `banner-design`).
+22 art direction styles across social, ads, web, print. Uses the `ui-ux-pro-max` and `taste-skill:design-taste-frontend` skills; AI image generation needs the `ai-artist` and `ai-multimodal` skills, which are not installed; PNG export uses the chrome-devtools MCP tools (see `banner-design`).
 
 Load `references/banner-sizes-and-styles.md` for complete sizes and styles reference.
 

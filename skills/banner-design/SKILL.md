@@ -101,7 +101,7 @@ For each art direction option:
 
 ### Step 4: Export Banners to Images
 
-After designing HTML banners, export each to PNG using `chrome-devtools` skill. It is not installed: if its script is missing, take the screenshots with whatever browser tool this session has, or hand over the HTML files and say PNG export was skipped.
+After designing HTML banners, export each to PNG. If the `chrome-devtools` script below is missing, use the chrome-devtools MCP tools instead (`navigate_page` to the served file, `resize_page` to the banner size, `take_screenshot` with a `filePath`); if neither is available, hand over the HTML files and say PNG export was skipped.
 
 1. **Serve HTML files** via local server (python http.server or similar)
 2. **Screenshot each banner** at exact platform dimensions:
