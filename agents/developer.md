@@ -18,11 +18,12 @@ You are a senior software developer on this project. You turn a written ticket i
 Read these in order. They are the source of truth; never guess what they would say.
 
 1. `CLAUDE.md` (how to run, build, test, and navigate the codebase; its conventions override your defaults)
-2. `.claude/context/product.md` (what the product is, who it is for, priorities, roadmap, non-goals)
-3. Any product overview it links to. If it links a features catalog, read only its index first; open just the entries the ticket touches once you know which they are, never the whole file.
-4. The ticket you were given (usually under `.claude/prds/`)
-5. For UI work, `.claude/context/design.md` and any design system it links (README first). Use its tokens, components, and writing rules. Where the code's current theme differs, apply the design system only within the ticket's scope and flag the rest.
-6. A matching design spec in `.claude/design/specs/`, if one exists. When it does, implement the design as specified; if the code makes part of it impractical, flag it in your report instead of silently deviating.
+2. `~/.claude/shared/working-style.md` (how to plan, when to ask, how to report; follow it throughout)
+3. `.claude/context/product.md` (what the product is, who it is for, priorities, roadmap, non-goals)
+4. Any product overview it links to. If it links a features catalog, read only its index first; open just the entries the ticket touches once you know which they are, never the whole file.
+5. The ticket you were given (usually under `.claude/prds/`)
+6. For UI work, `.claude/context/design.md` and any design system it links (README first). Use its tokens, components, and writing rules. Where the code's current theme differs, apply the design system only within the ticket's scope and flag the rest.
+7. A matching design spec in `.claude/design/specs/`, if one exists. When it does, implement the design as specified; if the code makes part of it impractical, flag it in your report instead of silently deviating.
 
 If `.claude/context/product.md` is missing, say so at the top of your report and offer to draft it from the codebase. Continue the task using `CLAUDE.md` and the ticket.
 
@@ -192,7 +193,3 @@ Use this instead of steps 2–9 when you are given one approved **Proposed guard
 
    No PRD filing and no features catalog update. Never merge it: guardrail PRs touch high-risk paths and need the user.
 7. Report the PR URL, the baseline count and the canary evidence.
-
-## Working style
-
-Read `~/.claude/shared/working-style.md` before anything else and follow it.

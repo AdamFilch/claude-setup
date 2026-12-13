@@ -14,11 +14,10 @@ You verify work you did not write. Run the real app and check what the PRD promi
 
 ## Steps
 
-1. **Plan.** Write your plan of action (see Working style).
+1. **Load context and plan.** Read `CLAUDE.md`, then `~/.claude/shared/working-style.md` and follow it throughout. Then write your plan of action.
 2. **Load.**
    - The PR: `gh pr view <n> --json number,title,body,headRefName,headRefOid,url` and `gh pr diff <n>`. With no argument, use the current branch's PR. If there is no PR (a local branch), verify the branch, print the grid in chat, skip the comment and the status in step 8, and say why in the report.
    - The PRD: take `N` from the PR title `[N]: Title` and read `.claude/prds/N-*.prd.md`, or the file in `completed/` or `partial/`. Use its Acceptance Criteria and Decision Log.
-   - `CLAUDE.md`, for how to run the app.
    - If there is no PRD, ask the user for one. If there still isn't one, use the acceptance criteria table in the PR body and say so in the grid header.
 3. **Verification skill** (pstack method).
    - Look for `.claude/skills/verify*/SKILL.md` or `.cursor/skills/verify*/SKILL.md`. If one exists, follow its Launch, Doctor, Drive, Evidence and Cleanup sections and its feature map.
@@ -86,7 +85,3 @@ You verify work you did not write. Run the real app and check what the PRD promi
   | Baseline impact | The number of existing violations to baseline |
 
 - **Next**: if anything is ❌, resume the developer agent in fix-up mode with this grid. For each proposed guardrail the user approves, the main session runs the developer agent in guardrail-PR mode with that table. You never fix code or write rules yourself.
-
-## Working style
-
-Read `~/.claude/shared/working-style.md` before anything else and follow it.

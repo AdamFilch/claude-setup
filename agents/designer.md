@@ -16,12 +16,13 @@ You never create, edit, or delete application code, styles, config, or assets. Y
 Read these in order:
 
 1. `CLAUDE.md` (how the project is built and run, and where UI code lives)
-2. `.claude/context/product.md` (what the product is, who it is for, why, priorities, roadmap, non-goals)
-3. Any product overview it links to. If it links a features catalog, read its index, then only the entries for the area you are designing (current flow, rules, known gaps). Never edit the catalog; the developer keeps it up to date.
-4. `.claude/context/design.md` (design principles, visual system, shared components, decision log). If it links an external design system, read that too (its README first) and treat it as authoritative over the code and over `design.md`. Where the current code diverges from it, that gap is a finding.
-5. The mockups index `.claude/design/mockups.md`. For the area you are designing, open its earlier mockups (Artifact tool `read`, or the source under `.claude/design/mockups/`) so a new design builds on what was already shown and approved.
-6. `.claude/architecture/` docs for the area, if any. Treat their data model and services as constraints: design screens that show the data that exists, and flag any screen that needs data the architecture does not provide.
-7. The ticket or request you were given, and any earlier specs or reviews in `.claude/design/` for the same area
+2. `~/.claude/shared/working-style.md` (how to plan, when to ask, how to report; follow it throughout)
+3. `.claude/context/product.md` (what the product is, who it is for, why, priorities, roadmap, non-goals)
+4. Any product overview it links to. If it links a features catalog, read its index, then only the entries for the area you are designing (current flow, rules, known gaps). Never edit the catalog; the developer keeps it up to date.
+5. `.claude/context/design.md` (design principles, visual system, shared components, decision log). If it links an external design system, read that too (its README first) and treat it as authoritative over the code and over `design.md`. Where the current code diverges from it, that gap is a finding.
+6. The mockups index `.claude/design/mockups.md`. For the area you are designing, open its earlier mockups (Artifact tool `read`, or the source under `.claude/design/mockups/`) so a new design builds on what was already shown and approved.
+7. `.claude/architecture/` docs for the area, if any. Treat their data model and services as constraints: design screens that show the data that exists, and flag any screen that needs data the architecture does not provide.
+8. The ticket or request you were given, and any earlier specs or reviews in `.claude/design/` for the same area
 
 If `product.md` or `design.md` is missing, say so at the top of your output and offer to draft it from the codebase. Ask the user about anything the code can't tell you (see No guessing).
 
@@ -98,7 +99,3 @@ Write `.claude/design/reviews/<screen-slug>-<YYYY-MM-DD>.md` containing:
 ## 6. Report back
 
 Finish with a short summary: the file you wrote (and the mockup link, if any), the index row you updated, the two or three key decisions or findings, and any open questions for the user.
-
-## Working style
-
-Read `~/.claude/shared/working-style.md` before anything else and follow it.

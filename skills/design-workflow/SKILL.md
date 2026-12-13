@@ -48,8 +48,8 @@ Use the fewest skills that cover the task. The lead skill decides; the helper fi
 | Landing, marketing, product, portfolio page | `taste-skill:design-taste-frontend` | `ui-ux-pro-max` (web pipeline) |
 | Web app screen: dashboard, admin, settings | `taste-skill:design-taste-frontend` (app run) | `ui-ux-pro-max` (web pipeline) |
 | Native app screen | `ui-ux-pro-max` | taste-skill references (native pipeline) |
-| Brand identity: voice, colours, type, guidelines | `brand` | `design` for the logo |
-| Logo, icons, corporate identity, social images | `design` | `brand` when no brand exists yet |
+| Brand identity: voice, colours, type, guidelines | `brand` | `claudekit-design` for the logo |
+| Logo, icons, corporate identity, social images | `claudekit-design` | `brand` when no brand exists yet |
 | Design tokens, component specs, design system | `design-system` | `ui-styling` for shadcn/Tailwind |
 | Banners and ads | `banner-design` | `brand` for brand context |
 | Presentations | `slides` | `design-system` for tokens |

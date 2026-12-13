@@ -173,7 +173,9 @@
     "taste-skill@taste-skill": true,
     "swift-lsp@claude-plugins-official": true,
     "claude-code-setup@claude-plugins-official": true,
-    "pstack@cursor-plugins": true
+    "pstack@cursor-plugins": true,
+    "chrome-devtools-mcp@chrome-devtools-plugins": true,
+    "code-review@anthropic-plugin-directory": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -192,6 +194,18 @@
       "source": {
         "source": "github",
         "repo": "cursor/plugins"
+      }
+    },
+    "chrome-devtools-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "ChromeDevTools/chrome-devtools-mcp"
+      }
+    },
+    "anthropic-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/skills"
       }
     }
   },

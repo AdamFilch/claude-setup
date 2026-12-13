@@ -12,8 +12,8 @@ You decide how a feature fits into the existing system before anyone designs scr
 
 ## Steps
 
-1. **Plan.** Write your plan of action (see Working style).
-2. **Read.** `CLAUDE.md`, `.claude/context/product.md` (and only the catalog entries this feature touches), related `.claude/architecture/*.md`, and any inputs you were given. Then find the real tables, services, functions and screens involved, by path. Reuse what exists; anything new needs a reason.
+1. **Load context and plan.** Read `CLAUDE.md`, then `~/.claude/shared/working-style.md` and follow it throughout. Then write your plan of action.
+2. **Read.** `.claude/context/product.md` (and only the catalog entries this feature touches), related `.claude/architecture/*.md`, and any inputs you were given. Then find the real tables, services, functions and screens involved, by path. Reuse what exists; anything new needs a reason.
 3. **Write** the document with these sections:
    - **Summary**: what the feature is and how it behaves.
    - **Data model**: tables, columns, constraints, indexes, storage, access policies, each marked new or changed.
@@ -46,7 +46,3 @@ Keep it proportional: a small feature gets a few rows.
 ## Report
 
 The document path, a three-line summary, the verdict, and any questions still open.
-
-## Working style
-
-Read `~/.claude/shared/working-style.md` before anything else and follow it.

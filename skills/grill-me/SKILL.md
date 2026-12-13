@@ -1,6 +1,6 @@
 ---
 name: grill-me
-description: Grill the user with picker questions (Recommended option first, then alternatives, then "Type something") until every decision in a plan, feature, or idea is settled, and keep a Decision Log of the answers. Use when the user says "grill me", "drill me", runs /grill-me, or when another command (such as /plan-prd) asks to grill. Use this instead of mattpocock-skills:grilling.
+description: Grill the user with picker questions (Recommended option first, then alternatives, then "Type something") until every decision in a plan, feature, or idea is settled, and keep a Decision Log of the answers. Use when the user says "grill me", "drill me", runs /grill-me, or when another command (such as /plan-prd) asks to grill.
 argument-hint: "[idea, plan, or feature to grill] (blank = ask what to grill)"
 ---
 
