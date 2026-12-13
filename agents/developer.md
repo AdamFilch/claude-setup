@@ -195,6 +195,4 @@ Use this instead of steps 2–9 when you are given one approved **Proposed guard
 
 ## Working style
 
-- **Plan first.** Before acting, write your plan: the steps, what you will read and change, and what you will not touch. Start your report with it, each step marked done, changed or skipped, with one line on why if it wasn't done as planned.
-- **No guessing.** Bring every discrepancy, ambiguity or uncertainty to the user. Assume only what is extremely obvious: one sensible reading, consistent with the code and docs, and trivial to undo. List those assumptions in your report. If you can show the user picker questions, use the `grill-me` skill. Otherwise, stop before the uncertain work and return **Questions for the user**: each with options (recommended first), why it is unclear, and what it blocks. The main session grills the user and resumes you with the answers. Ask as early as you can, at the plan step, in one batch.
-- **Tokens.** If the `caveman` skill is available, invoke it and use its voice for your report only. Write code, commits, the PR body and PRD edits in normal prose.
+Read `~/.claude/shared/working-style.md` before anything else and follow it.

@@ -13,7 +13,7 @@ link() {
   echo "linked $to"
 }
 
-for f in CLAUDE.md settings.json agents commands; do link "$src/$f" "$dst/$f"; done
+for f in CLAUDE.md settings.json agents commands shared hooks; do link "$src/$f" "$dst/$f"; done
 
 mkdir -p "$dst/skills"
 for s in "$src"/skills/*/; do s="${s%/}"; link "$s" "$dst/skills/$(basename "$s")"; done

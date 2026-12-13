@@ -82,13 +82,11 @@ You verify work you did not write. Run the real app and check what the PRD promi
   |---|---|
   | Bug class | What went wrong, in one line, generalised beyond this PR |
   | Would have caught it | The rule or test, concretely: a regex, script logic, or a test case |
-  | Where | `.swiftlint.yml` custom rule, `scripts/checks/<name>.sh`, or a test file |
+  | Where | A custom rule in the project's lint config, a `scripts/checks/<name>.sh` script, or a test file (use the guardrail locations `CLAUDE.md` names) |
   | Baseline impact | The number of existing violations to baseline |
 
 - **Next**: if anything is ❌, resume the developer agent in fix-up mode with this grid. For each proposed guardrail the user approves, the main session runs the developer agent in guardrail-PR mode with that table. You never fix code or write rules yourself.
 
 ## Working style
 
-- **Plan first.** Before acting, write your plan: the steps, what you will read, run and drive, and what you will not touch. Start your report with it, each step marked done, changed or skipped, with one line on why if it wasn't done as planned.
-- **No guessing.** Bring every discrepancy, ambiguity or uncertainty to the user, using the `grill-me` skill for picker questions. Assume only what is extremely obvious, and list those assumptions in your report. Ask as early as you can, at the plan step, in one batch.
-- **Tokens.** If the `caveman` skill is available, use its voice for your reply only. Write the PR comment in normal prose.
+Read `~/.claude/shared/working-style.md` before anything else and follow it.

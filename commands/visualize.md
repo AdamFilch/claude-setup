@@ -1,1 +1,0 @@
-visualize an architecture

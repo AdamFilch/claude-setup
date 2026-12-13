@@ -57,16 +57,16 @@ python3 ~/.claude/skills/design/scripts/logo/search.py "healthcare medical" --do
 
 ### Logo: Generate with AI
 
-**ALWAYS** generate output logo images with white background.
+Generate logo images on a white background.
 
 ```bash
 python3 ~/.claude/skills/design/scripts/logo/generate.py --brand "TechFlow" --style minimalist --industry tech
 python3 ~/.claude/skills/design/scripts/logo/generate.py --prompt "coffee shop vintage badge" --style vintage
 ```
 
-**IMPORTANT:** When scripts fail, try to fix them directly.
+If a script fails, fix it directly.
 
-After generation, **ALWAYS** ask user about HTML preview via `AskUserQuestion`. If yes, invoke `/ui-ux-pro-max` for gallery.
+After generation, ask the user with `AskUserQuestion` whether they want an HTML preview gallery; if yes, use `/ui-ux-pro-max` for it.
 
 ## CIP Design (Built-in)
 
@@ -131,7 +131,7 @@ Load `references/slides-create.md` for the creation workflow.
 
 ## Banner Design (Built-in)
 
-22 art direction styles across social, ads, web, print. Uses `frontend-design`, `ai-artist`, `ai-multimodal`, `chrome-devtools` skills.
+22 art direction styles across social, ads, web, print. Uses the `ui-ux-pro-max` and `taste-skill:design-taste-frontend` skills; AI image generation and PNG export need the `ai-artist`, `ai-multimodal` and `chrome-devtools` skills, which are not installed (see `banner-design`).
 
 Load `references/banner-sizes-and-styles.md` for complete sizes and styles reference.
 

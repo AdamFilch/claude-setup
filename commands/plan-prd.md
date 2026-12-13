@@ -48,8 +48,8 @@ A ticket that touches both the data layer and the UI is written as **two PRDs th
 
 | Half | Covers | Never touches |
 |---|---|---|
-| **Backend** | Anything under `services/`: the schema in `services/database.js`, readers, writers, deletes, SQL, and `services/seed.ts` | `app/`, `components/` |
-| **Frontend** | Screens under `app/` and components under `components/`. They only call service functions | `services/`, the schema, SQL |
+| **Backend** | The data layer as `CLAUDE.md` describes it: schema, readers, writers, deletes, server functions, access rules and seed data | Screens and UI components |
+| **Frontend** | Screens and UI components. They only call the backend's functions | The data layer, the schema |
 
 - **One side only**: if the ticket touches only one side, write one normal PRD (`{N}-{name}.prd.md`, `# [{N}]: {Title}`).
 - **Both sides**: compute `N` once. Write two files with the same `N`:
@@ -58,8 +58,8 @@ A ticket that touches both the data layer and the UI is written as **two PRDs th
 - **Backend PRD**:
   - Keep Data Model, State Machine, Writers and Readers. Drop UI-only content.
   - Add a **Contract for frontend** section: the confirmed screen → data mapping (see Phase 3), plus the exact signature and return shape of every function the frontend will call. Build every reader and writer that mapping needs, and nothing it doesn't.
-  - Update the `default` seed scenario in `services/seed.ts`, or add a new scenario, so the frontend has realistic data to show.
-  - Its acceptance criteria are verified without screens: through the seed, `npm run db:fresh`, and the dev tools and Metro logs on the simulator, plus lint and type check.
+  - Update the project's seed data (see `CLAUDE.md`) so the frontend has realistic data to show.
+  - Its acceptance criteria are verified without screens: through the seed data, the tests and the dev tooling `CLAUDE.md` names, plus lint and type check.
 - **Frontend PRD**:
   - Under the intro, add `**Depends on:** [{N}]: Backend — {Title} merged`.
   - Use only the readers and writers in the backend's Contract for frontend.
@@ -89,9 +89,11 @@ Decide which sides the ticket touches: **backend only**, **frontend only**, or *
 
 Read the code the idea touches before asking anything about it:
 
-- the schema in `services/database.js`
-- the service functions in `services/*.ts` that read or write the affected tables
-- the screens under `app/` and the components under `components/` that show or change the data
+- the schema of the affected data
+- the data-layer functions that read or write it
+- the screens and components that show or change it
+
+`CLAUDE.md` says where each of these lives.
 
 For a wide area, use an Explore agent. The goal is that the drill only asks real decisions, never facts, and that the spec sections name real tables, columns, functions and files.
 
@@ -135,7 +137,7 @@ mkdir -p .claude/prds
 - Both halves share one title: `# [N]: Backend — {Title}` and `# [N]: Frontend — {Title}`, with the same `{Title}`.
 - Link each PRD to the other one in its intro.
 - The backend PRD adds a `## Contract for frontend` section after Readers and lists it in the Table of Contents.
-- The frontend PRD's Required Changes name only files under `app/` and `components/`.
+- The frontend PRD's Required Changes name only screen and UI component files.
 
 **Writing rules**
 
@@ -146,16 +148,7 @@ mkdir -p .claude/prds
 - **Titles name the feature only.** No suffixes such as `(build step N)` or `(VoIP push)`.
 - Required Changes stays a practical checklist for the developer, pointing back to the spec sections rather than repeating them.
 
-**How the spec vocabulary maps to this app**
-
-| Spec term | In this app |
-|---|---|
-| Collection / record | SQLite table in `services/database.js`, row |
-| Endpoint, hook, mutation | Service function in `services/*.ts` (often in a transaction) |
-| HTTP error / rejection | Validation result, disabled button, or on-screen error message |
-| Virtual / computed field | Value computed in the SQL query or in TypeScript, not stored |
-| Frontend query + component | Service read function + the screen/component under `app/` or `components/` that calls it |
-| Access control | Usually none (local-only, single user); only include if the ticket adds a guard such as `__DEV__` |
+**Spec vocabulary**: write the spec in the project's own terms (its tables, functions and screens), not generic ones like "endpoint" or "collection". Take access control from the access model in `CLAUDE.md`. If it defines none, ask the user once and log the answer.
 
 #### PRD Template
 
@@ -220,14 +213,14 @@ Non-obvious design decisions:
 
 ## Data Model  *(optional)*
 ### `{table}` table  ({new | changed | unchanged, for reference})
-> Source: [services/database.js](services/database.js)
+> Source: [{schema file}]({schema file})
 
 | Column | Type | Stored | Default | Description |
 |---|---|---|---|---|
-| `{column}` | {INTEGER / TEXT / REAL, FK → table} | yes / **derived** | {default} | {meaning; mark **new** columns} |
+| `{column}` | {type, FK → table} | yes / **derived** | {default} | {meaning; mark **new** columns} |
 
 **Constraints:** {unique, foreign keys, cascade behaviour}
-**Reset needed:** {yes, run `npm run db:fresh` | no}
+**Reset needed:** {yes, with the reset command from `CLAUDE.md` | no}
 
 ### Supporting tables
 | Table | Purpose in this feature |
@@ -247,7 +240,7 @@ Non-obvious design decisions:
 
 ## Writers  *(optional)*
 ### {n}. {What the user does} → `{functionName}`
-> Source: [services/{file}.ts](services/{file}.ts)
+> Source: [{file}]({file})
 
 **Trigger:** {screen and control that calls it}
 
@@ -265,7 +258,7 @@ Non-obvious design decisions:
 
 ## Readers  *(optional)*
 ### `{functionName}`
-> Source: [services/{file}.ts](services/{file}.ts)
+> Source: [{file}]({file})
 
 **Returns:** {fields}. **Why:** {what needs it}
 
@@ -302,7 +295,7 @@ User {does something}
 ## Acceptance Criteria
 <!-- Each item must be observable and verifiable. The developer agent ticks these off with evidence. -->
 - [ ] AC1: {observable, testable condition}
-- [ ] AC{n}: `npm run lint` and `npx tsc --noEmit` pass, and the change is checked on the iOS Simulator via Expo MCP (after `npm run db:fresh` if the data model changed). Never checked on web.
+- [ ] AC{n}: the lint, type check and test commands from `CLAUDE.md` pass, and the change is checked the way `CLAUDE.md` prescribes (after a data reset if the data model changed).
 
 ## Required Changes
 <!-- Practical checklist for the developer. Point to the spec sections above instead of repeating them. -->
