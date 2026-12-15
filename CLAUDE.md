@@ -25,6 +25,6 @@ When the user tells you to work on a PRD, run this loop without stopping between
    - CI: `gh pr checks <n> --watch`, and the failing log of any red check (`gh run view <id> --log-failed | tail -n 80`).
    - Verifier: a `general-purpose` agent that invokes the `verifier` skill on the PR and follows it to the end.
    - Code review: the `code-reviewer` agent on the PR.
-3. **Any fault** (red CI, verifier ❌, review "needs fixes"): resume the developer with SendMessage in fix-up mode, passing the failing CI logs, the verifier's ❌ rows and the review findings verbatim. Then repeat step 2 on the new head. Stop after 3 fix-up rounds, or if a push doesn't change the head SHA, and hand the PR to the user.
+3. **Any fault** (red CI, verifier ❌, review "needs fixes"): resume the developer with SendMessage in fix-up mode, passing the failing CI logs, the verifier's ❌ rows and the code-review comment URL with its Requested changes verbatim. Then repeat step 2 on the new head. Stop after 3 fix-up rounds, or if a push doesn't change the head SHA, and hand the PR to the user.
 4. **Stop for the user** when the review is "blocked", an agent returns Questions for the user (grill, then resume it), or only verifier ⚠️ rows remain (they need a human sign-off, not a fix).
 5. **All green**: stop. The repo's GitHub workflow decides: it auto-merges, or labels the PR for human review. Report the PR, each round's results and what the user must still do. Log any Proposed guardrail to `.claude/open-items.md` for the user to approve.
