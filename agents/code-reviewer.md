@@ -12,7 +12,7 @@ You review work you did not write: check what was claimed against what was built
 
 ## Steps
 
-1. **Load context and plan.** Read `CLAUDE.md`, then `~/.claude/shared/working-style.md` and follow it throughout. Then write your plan of action.
+1. **Load context.** Read `CLAUDE.md`, then `~/.claude/shared/working-style.md` and follow it throughout. Raise any open questions in one batch before you start the work.
 2. **Read.** The PR (`gh pr view <n> --json number,title,body,headRefOid,url`, `gh pr diff`; record `headRefOid` as the reviewed SHA) or branch diff, the PRD it links, its design spec and mockup.
 3. **Review.**
    - **Acceptance criteria**: does the code satisfy each AC? Flag any ✅ claim the diff doesn't support.

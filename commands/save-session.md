@@ -100,8 +100,8 @@ If nothing is confirmed working yet: "Nothing confirmed working yet — all appr
 
 ## What Did NOT Work (and why)
 
-[This is the most important section. List every approach tried that failed.
-For each failure write the EXACT reason so the next session doesn't retry it.
+[List every approach tried that failed, with the exact reason, so the next
+session doesn't retry it.
 Be specific: "threw X error because Y" is useful. "didn't work" is not.]
 
 - **[approach tried]** — failed because: [exact reason / error message]
@@ -268,7 +268,7 @@ Then test with Postman — the response should include a `Set-Cookie` header.
 ## Notes
 
 - Each session gets its own file — never append to a previous session's file
-- The "What Did NOT Work" section is the most critical — future sessions will blindly retry failed approaches without it
+- Future sessions use "What Did NOT Work" to avoid retrying failed approaches
 - If the user asks to save mid-session (not just at the end), save what's known so far and mark in-progress items clearly
 - The file is meant to be read by Claude at the start of the next session via `/resume-session`
 - Use the canonical global session store: `~/.claude/session-data/`

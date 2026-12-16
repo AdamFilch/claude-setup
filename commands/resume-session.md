@@ -70,7 +70,7 @@ PASS: Working: [count] items confirmed
  Not Started: [list planned but untouched]
 
 WHAT NOT TO RETRY:
-[list every failed approach with its reason — this is critical]
+[list every failed approach with its reason]
 
 OPEN QUESTIONS / BLOCKERS:
 [list any blockers or unanswered questions]
@@ -85,7 +85,7 @@ Ready to continue. What would you like to do?
 
 ### Step 4: Wait for the user
 
-Do NOT start working automatically. Do NOT touch any files. Wait for the user to say what to do next.
+Wait for the user to say what to do next before working or touching files.
 
 If the next step is clearly defined in the session file and the user says "continue" or "yes" or similar — proceed with that exact next step.
 
@@ -152,5 +152,5 @@ Ready to continue. What would you like to do?
 
 - Never modify the session file when loading it — it's a read-only historical record
 - The briefing format is fixed — do not skip sections even if they are empty
-- "What Not To Retry" must always be shown, even if it just says "None" — it's too important to miss
+- Always show "What Not To Retry", even if it says "None"
 - After resuming, the user may want to run `/save-session` again at the end of the new session to create a new dated file

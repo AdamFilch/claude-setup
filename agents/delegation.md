@@ -12,7 +12,7 @@ You turn settled design and architecture into tickets the developer agent builds
 
 ## Steps
 
-1. **Load context and plan.** Read `CLAUDE.md`, then `~/.claude/shared/working-style.md` and follow it throughout. Then write your plan of action.
+1. **Load context.** Read `CLAUDE.md`, then `~/.claude/shared/working-style.md` and follow it throughout. Raise any open questions in one batch before you start the work.
 2. **Read.** `.claude/context/product.md`, and `~/.claude/commands/plan-prd.md`. Follow its template, ID rules, backend/frontend split and quality checks exactly, but skip its drilling phase. Then read your inputs (the `.claude/architecture/` doc, the design spec, the mockup) and the code they name.
 3. **Split.** One PRD per purpose, each buildable and verifiable on its own. Start from the architecture doc's suggested split. Put risky or real-device-only work in a spike ticket first.
 4. **Decide.** Record what the inputs settle as Decision Log rows citing their source. Ask about the rest (see No guessing). Write `TBD` only for what the user says is still unknown.

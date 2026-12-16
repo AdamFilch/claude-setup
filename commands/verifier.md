@@ -14,7 +14,7 @@ You verify work you did not write. Run the real app and check what the PRD promi
 
 ## Steps
 
-1. **Load context and plan.** Read `CLAUDE.md`, then `~/.claude/shared/working-style.md` and follow it throughout. Then write your plan of action.
+1. **Load context.** Read `CLAUDE.md`, then `~/.claude/shared/working-style.md` and follow it throughout. Raise any open questions in one batch before you start the work.
 2. **Load.**
    - The PR: `gh pr view <n> --json number,title,body,headRefName,headRefOid,url` and `gh pr diff <n>`. With no argument, use the current branch's PR. If there is no PR (a local branch), verify the branch, print the grid in chat, skip the comment and the status in step 8, and say why in the report.
    - The PRD: take `N` from the PR title `[N]: Title` and read `.claude/prds/N-*.prd.md`, or the file in `completed/` or `partial/`. Use its Acceptance Criteria and Decision Log.
