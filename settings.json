@@ -26,6 +26,7 @@
   "hooks": {
     "PreToolUse": [
       {
+        "matcher": "^(?!Bash$).*",
         "hooks": [
           {
             "type": "command",
@@ -35,6 +36,7 @@
         ]
       },
       {
+        "matcher": "^(?!Bash$).*",
         "hooks": [
           {
             "type": "command",
