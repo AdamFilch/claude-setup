@@ -19,12 +19,15 @@ You verify work you did not write. Run the real app and check what the PRD promi
    - The PR: `gh pr view <n> --json number,title,body,headRefName,headRefOid,url` and `gh pr diff <n>`. With no argument, use the current branch's PR. If there is no PR (a local branch), verify the branch, print the grid in chat, skip the comment and the status in step 8, and say why in the report.
    - The PRD: take `N` from the PR title `[N]: Title` and read `.claude/prds/N-*.prd.md`, or the file in `completed/` or `partial/`. Use its Acceptance Criteria and Decision Log.
    - If there is no PRD, ask the user for one. If there still isn't one, use the acceptance criteria table in the PR body and say so in the grid header.
+   - **Fix-up round.** If you were given the previous verifier grid and its SHA, re-check only: every ❌ and ⚠️ row, plus every row whose flow is touched by `git diff <previous sha>..<head sha>`. Run step 6 only on flows that diff touches. Copy every other ✅ row unchanged into the new grid with the evidence `carried from <previous short sha>`. The grid still covers every row and is posted on the new head SHA.
 3. **Verification skill** (pstack method).
    - Look for `.claude/skills/verify*/SKILL.md` or `.cursor/skills/verify*/SKILL.md`. If one exists, follow its Launch, Doctor, Drive, Evidence and Cleanup sections and its feature map.
    - If there is none, read `~/.claude/plugins/cache/*/pstack/*/docs/harness/claude-code.md`, then `~/.claude/plugins/cache/*/pstack/*/skills/create-verification-skill/SKILL.md`, and follow them to generate `.claude/skills/verify-<app>/`, including its end-to-end self-proof. The model can't invoke pstack skills, so read their files and follow them yourself.
    - If generation fails, drive the app ad hoc with what fits: a dev server plus a browser or `cmux-cua`, the CLI, `curl`, or the test runner. Mark the grid header "no verify skill".
 4. **Isolate.** Check out the PR head in its own worktree: `git fetch origin <headRefName> && git worktree add ../verify-<n> origin/<headRefName>`. Never touch the user's working tree. Record the full SHA you check out, `git -C ../verify-<n> rev-parse HEAD`: it is the verified SHA for the marker and the status. Launch and health-check the app from the worktree.
 5. **Prove each AC.** Run at least one check per acceptance criterion on the happy path, through the UI, CLI or API the way a user would, and capture evidence.
+
+   Drive a simulator with few round trips: take one `snapshot_ui` per screen, send every tap on that screen in one `batch` call, pass `sinceScreenHash` when you re-snapshot, and use `wait_for_ui` instead of polling with repeated snapshots. Take a screenshot only when it is the evidence for a row.
 6. **Break it.** For each flow the diff changes, try every path that applies:
    - empty, missing or whitespace-only input; wrong formats; boundary, zero, negative and over-long values; unicode and emoji
    - double submit or double click; refresh or back in the middle of a flow; closing in the middle of a flow and returning
