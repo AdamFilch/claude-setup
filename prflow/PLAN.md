@@ -45,7 +45,7 @@ Go starts agents with `--disallowedTools` rules for `git push`, `gh api`, `gh wo
 | D14 | Rollout | Dry-run beside the bash for about 5 PRs, then delete the bash | User |
 | D15 | Round limit | 3 fix-up rounds, or an unchanged SHA after a fix-up, then `blocked` (existing rule) | Claude — straightforward |
 | D16 | Dependencies | Go standard library only; calls `gh`, `git`, `cmux` and `claude` | Claude — straightforward |
-| D17 | Comment format | One PR comment: a one-line summary and human checks written by Go, with the JSON in a collapsed block | Claude — straightforward |
+| D17 | PR templates | Keep today's three: the PR body, the code review comment and the verifier comment. Go fills them in, and adds the JSON to each comment in a collapsed block | User |
 | D18 | PRD dependencies | PRDs run in the order given until stage 3, then all start at once (D9). `prflow` does not parse "Depends on" prose; the developer reports `blocked` if a dependency is missing | Claude — straightforward |
 | D19 | How a run starts | From a Claude chat: `/prd 23`, or "work on PRD 23" | User |
 | D20 | Claude's part in a run | It starts the loop and lets go. The loop lives in its own cmux terminal, so it uses no tokens in that chat and survives closing it | Claude — straightforward |
@@ -93,26 +93,49 @@ A step ends only when its result file exists and is valid. If an agent stops wit
 
 ## Verdict JSON
 
+Every result has these fields:
+
 ```json
-{"role":"code-review","pr":71,"sha":"<40 hex>","verdict":"ready|needs_fixes|blocked",
- "faults":[{"area":"security","file":"X.swift","line":12,"problem":"","fix":""}],
- "checks":[{"kind":"AC-1","check":"","result":"pass|fail|human","evidence":""}],
+{"role":"developer|code-review|verifier","sha":"<40 hex>","verdict":"ready|needs_fixes|blocked",
  "flags":[{"kind":"data_loss|access|capture_or_push|irreversible","file":"","why":""}],
- "human_checks":[], "questions":[]}
+ "questions":[]}
 ```
+
+Each role adds the fields its template needs:
+
+| Role | Extra fields |
+|---|---|
+| `developer` | `summary`, `criteria` (name, result, evidence), `files` (path, purpose), `catalog`, `followups` |
+| `code-review` | `areas` (area, result, notes), `faults` (area, file, line, problem, fix), `suggestions` |
+| `verifier` | `checks` (kind, check, expected, actual, result `pass`/`fail`/`human`, evidence), `failures` (check number, repro, observed, expected) |
 
 Go gives each session its own result path and expected role, and rejects a result with another role. It also rejects unknown fields, a SHA that isn't the commit under test, a flag with no file or reason, and a `ready` verdict that has faults or failed checks. The agent runs `prflow check` first, so it can correct the file itself.
 
-The developer's result has `role`, `sha`, `summary`, `files`, `checks`, `flags`, `followups` and `questions`. Go fills the PR title and body from it and the PRD heading.
+Go adds the PR number and current round to the JSON it posts on the PR, so `decide` in Actions can tell when the rounds are used up.
 
-Go adds the current round to the JSON it posts on the PR, so `decide` in Actions can tell when the rounds are used up.
+## PR templates
+
+The layouts move out of the agent files into `prflow/templates/`, with the same headings, tables and icons as today.
+
+| Template | Moved from | Posted as |
+|---|---|---|
+| `pr-body.md.tmpl` | `agents/developer.md`, step 8 | The PR description. The title is the PRD heading |
+| `code-review.md.tmpl` | `agents/code-reviewer.md`, step 4 | One comment, edited every round |
+| `verifier.md.tmpl` | `commands/verifier.md`, step 7 | One comment, edited every round |
+
+- Go counts the ✅, ❌ and ⚠️ totals and numbers the rows. Agents never see the templates.
+- Both comments keep their `code-review-report` and `verifier-report` markers, which is how Go finds them to edit.
+- Two additions: the collapsed JSON block, and a **High risk** line that appears only when an agent flagged something.
+- From stage 2, `decide` reads only the JSON block, so a layout change can't affect a merge.
+- Go escapes agent text (`|`, HTML, code fences, `@names`) so it can't break a table or notify someone. The repo is public.
+- Go uses `text/template` and `embed` from the standard library.
 
 ## Decision rules (`decide.go`, a pure function)
 
 | Label | When |
 |---|---|
 | `high risk` | A changed file, or its old name, matches `.github/high-risk-paths.txt`, or an agent flagged it |
-| `needs human` | Unapproved `human_checks` |
+| `needs human` | Verifier checks with the result `human` that aren't approved yet |
 | `blocked` | Open `questions`, a blocked verdict, or rounds used up. Before a PR exists there is nothing to label, so it shows in cmux and `prflow status` only |
 | `needs fixes` | Faults, a failed check, or red CI |
 | `ready to merge` | Everything green, but `high risk` |
@@ -137,7 +160,7 @@ The agents don't change in this stage, so `decide` reads what they post today: t
 ### Stage 2: the loop, one PRD at a time
 
 1. Run the "Prove first" checks.
-2. **`claude-setup` PR**: `run.go`, `cmux.go`, `report.go`, and the agent changes.
+2. **`claude-setup` PR**: `run.go`, `cmux.go`, `report.go`, the three templates, and the agent changes.
    - Start each agent with `cmux new-workspace --group … --cwd <worktree> --command "claude --agent <role> --session-id <uuid> --permission-mode auto …"`. FIX closes the old terminal and uses `claude --resume <uuid>`. Long prompts go in a file.
    - Go creates the worktree. State (round, session ids) is saved in `~/.local/state/prflow/`. Only one run is active at a time.
    - `agents/developer.md`, `code-reviewer.md`, `verifier.md` and `commands/verifier.md`: remove every step that branches, pushes, opens a PR, files the PRD, comments or sets a status, and replace them with "write the result file, run `prflow check`, stop". Add the four flag kinds, use the worktree they are given, and add `AskUserQuestion` to their `tools`, which they lack today.
@@ -177,7 +200,7 @@ If 1 fails, send the fix-up prompt to the open terminal with `cmux send`.
 - `prflow decide <pr> --dry-run` against `DRY_RUN=1 .github/automerge.sh <pr>` on open PRs, plus throwaway canary PRs like those used for [50].
 
 **Stage 2**
-- `go test ./...`: flag-only risk, malformed JSON, wrong role, missing result file and used-up rounds.
+- `go test ./...`: flag-only risk, malformed JSON, wrong role, missing result file and used-up rounds. Each template is compared with a saved example, including one with hostile agent text.
 - In an agent session, `git push`, `gh pr create` and `gh pr comment` are refused.
 - One small PRD end to end, started with `/prd N` from a Claude chat that is then closed. Check the cmux group, answer one question in the terminal, force one fix-up round, stop `prflow` mid-run and resume it.
 
