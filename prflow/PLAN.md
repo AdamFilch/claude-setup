@@ -37,19 +37,20 @@ Go starts agents with `--disallowedTools` rules for `git push`, `gh api`, `gh wo
 | D6 | Reports | Agents write a JSON result file. Go posts the comment and statuses | User |
 | D7 | Agent questions | Asked and answered in the agent's own cmux terminal | User |
 | D8 | cmux layout | One sidebar group per PRD, one workspace per agent plus the harness log | User |
-| D9 | Parallel work | No cap on developers. Shared resources are queued | User |
+| D9 | Parallel work | No cap on developers. Shared resources are queued. Built in stage 3 | User |
 | D10 | Agent risk flags | An agent can add `high risk` and stop auto-merge. It can never clear a path rule | User |
-| D11 | Green PR falls behind `main` | Update it, rerun CI, reuse verdicts if there is no conflict and no shared file. Otherwise check again | User |
+| D11 | Green PR falls behind `main` | Update it, rerun CI, reuse verdicts if there is no conflict and no shared file. Otherwise check again. Reuse is built in stage 3; until then, always check again | User |
 | D12 | Permissions | `--permission-mode auto`; existing deny rules still apply | User |
 | D13 | After ⚠️ sign-off | Low-risk PR merges automatically | User |
 | D14 | Rollout | Dry-run beside the bash for about 5 PRs, then delete the bash | User |
 | D15 | Round limit | 3 fix-up rounds, or an unchanged SHA after a fix-up, then `blocked` (existing rule) | Claude — straightforward |
 | D16 | Dependencies | Go standard library only; calls `gh`, `git`, `cmux` and `claude` | Claude — straightforward |
 | D17 | Comment format | One PR comment: a one-line summary and human checks written by Go, with the JSON in a collapsed block | Claude — straightforward |
-| D18 | PRD dependencies | All PRDs given start at once (D9). `prflow` does not parse "Depends on" prose; the developer reports `blocked` if a dependency is missing | Claude — straightforward |
+| D18 | PRD dependencies | PRDs run in the order given until stage 3, then all start at once (D9). `prflow` does not parse "Depends on" prose; the developer reports `blocked` if a dependency is missing | Claude — straightforward |
 | D19 | How a run starts | From a Claude chat: `/prd 23`, or "work on PRD 23" | User |
 | D20 | Claude's part in a run | It starts the loop and lets go. The loop lives in its own cmux terminal, so it uses no tokens in that chat and survives closing it | Claude — straightforward |
 | D21 | Control | Go is the only trigger: next step, PR creation, comments, labels and merge. Agents never write to GitHub | User |
+| D22 | Build order | Labels and merging, then the loop for one PRD, then parallel PRDs | User |
 
 ## Starting a run
 
@@ -67,12 +68,12 @@ Go starts agents with `--disallowedTools` rules for `git push`, `gh api`, `gh wo
 
 | Command | Runs on | Does |
 |---|---|---|
-| `prflow start 23 24` | Mac (called by Claude) | Opens a cmux group per PRD, starts `prflow run` in its harness-log workspace, and returns at once |
+| `prflow start 23 24` | Mac (called by Claude) | Opens a cmux group per PRD, starts `prflow run` in its harness-log workspace, and returns at once. Until stage 3, later PRDs wait for the earlier ones |
 | `prflow status [23]` | Mac (called by Claude) | Prints step, round, PR, labels and open questions |
 | `prflow run 23` | Mac (in the harness-log workspace) | Runs the loop for one PRD until merged, ready to merge, or blocked. Running it again resumes |
 | `prflow run --pr 71` | Mac | Joins the loop at CHECK for an existing PR |
 | `prflow check <file.json>` | Mac (called by agents) | Checks the shape of a result file and prints what to correct. Changes nothing on GitHub |
-| `prflow lock acquire\|release <resource…>` | Mac (called by agents) | Queues for `supabase`, `simulator` |
+| `prflow lock acquire\|release <resource…>` | Mac (called by agents) | Stage 3. Queues for `supabase`, `simulator` |
 | `prflow decide <pr> [--dry-run]` | Actions, or by hand | Sets labels, then merges or prints why not |
 
 ## Loop
@@ -82,7 +83,7 @@ START    Go: worktree + branch, start the developer
 DEV      developer: code, local commits, result file
 PUBLISH  Go: push, create or update the PR, file the PRD
 CHECK    Go: watch CI, start the code-reviewer        -> any fault: FIX
-VERIFY   Go: take the locks, start the verifier       -> any failed check: FIX
+VERIFY   Go: start the verifier (stage 3: locks first) -> any failed check: FIX
 FIX      Go: resume the developer with the CI logs and faults, back to PUBLISH (max 3)
 CLASSIFY Actions `decide`: labels, then merge or wait for approval
 WATCH    Go: update a PR that falls behind main (D11), until merged or closed
@@ -119,31 +120,47 @@ Go adds the current round to the JSON it posts on the PR, so `decide` in Actions
 
 It merges only when every rule in `automerge.sh` holds: open, not a draft, not a fork, no `hold`, `gate` green, both statuses `success` on the head SHA, not behind, not high risk. It keeps `--match-head-commit`. Verdict comments count only from an owner, member or collaborator. Missing or unreadable data always means "don't merge".
 
-## Work, in three PRs
+## Build order
 
-### PR 1 — `claude-setup`: engine and agents
-- `prflow/`: `main.go`, `decide.go`, `github.go`, `report.go`, `run.go`, `cmux.go`, `lock.go`, with table tests. `install.sh` builds it when Go is present (`brew install go`; it isn't installed now).
-- Start each agent with `cmux new-workspace --group … --cwd <worktree> --command "claude --agent <role> --session-id <uuid> --permission-mode auto …"`. FIX closes the old terminal and uses `claude --resume <uuid>`. Long prompts go in a file.
-- Go creates the worktree for each PRD. State (round, session ids) is saved in `~/.local/state/prflow/`.
-- **Locks** record the owning process, and a dead owner's lock is taken over. All resources needed are taken in one all-or-nothing request, so agents can't deadlock. `acquire` returns "still queued" before the Bash tool's 10-minute limit, and the agent calls it again. (Not `flock`: simulator work spans many MCP calls, so no single process holds it.)
-- `agents/developer.md`, `code-reviewer.md`, `verifier.md` and `commands/verifier.md`: remove every step that branches, pushes, opens a PR, files the PRD, comments or sets a status, and replace them with "write the result file, run `prflow check`, stop"; add the four flag kinds; add the lock steps to the developer (Go holds the locks for the verifier); use the worktree they are given; add `AskUserQuestion` to their `tools`, which they lack today.
-- `commands/prd.md` and the two allow rules (see Starting a run). Remove the two allow rules that let agents post statuses and edit comments.
-- `CLAUDE.md`: replace the PRD workflow with "when told to work on a PRD, run `prflow start N` and stop", and say that `--agent` sessions don't load `caveman`.
+Each stage is useful by itself. Start the next one only when the current one meets its "done when".
 
-### PR 2 — `buttercup`: rules and dry run
-- `.github/prflow.json`: change-type path map and resource names. Keep `high-risk-paths.txt` as it is.
-- `automerge.yml` and `pr-labels.yml`: add a `prflow decide --dry-run` step that logs its decision beside the bash one. Fetch `claude-setup` at a **pinned commit SHA**; both repos are public, so no token is needed.
-- `verify.sh` and `.claude/hooks/stop-gate.sh`: take the Supabase lock around reset and tests when `prflow` is installed.
-- Until PR 3, Go also writes the old `verifier-report` marker and numbered grid, because `automerge.sh` still reads them.
-- Create the new labels. Update `CLAUDE.md`, including "Private": GitHub reports the repo as public.
+### Stage 1: labels and merging
 
-### PR 3 — `buttercup`: switch over (after about 5 matching decisions)
-- Let `decide` act. Delete `automerge.sh`, `high-risk-files.sh`, the inline label scripts and the old grid format.
-- `verifier-signoff.yml`: after approval, wait for the `gate` rerun, then call `decide` directly (D13). Events created with `GITHUB_TOKEN` mostly don't start other workflows.
+1. **`claude-setup` PR**: `prflow decide` only (`main.go`, `decide.go`, `github.go`, table tests). `install.sh` builds it when Go is present (`brew install go`; it isn't installed now).
+2. **`buttercup` PR, dry run**: add `.github/prflow.json` (change-type path map) and the new labels. Add a `prflow decide --dry-run` step to `automerge.yml` and `pr-labels.yml` that logs its decision beside the bash one. Fetch `claude-setup` at a **pinned commit SHA**; both repos are public, so no token is needed. Correct "Private" in `CLAUDE.md`: GitHub reports the repo as public.
+3. **`buttercup` PR, switch**: let `decide` act, and delete `automerge.sh`, `high-risk-files.sh` and the inline label scripts. In `verifier-signoff.yml`, wait for the `gate` rerun after approval, then call `decide` directly (D13), because events created with `GITHUB_TOKEN` mostly don't start other workflows.
 
-PRs 2 and 3 touch guardrail files, so Adam approves those edits and merges by hand.
+The agents don't change in this stage, so `decide` reads what they post today: the two commit statuses and the `verifier-report` grid. Agent risk flags (D10) and `blocked` need the JSON results, so they arrive in stage 2.
 
-## Prove first (before building the loop)
+**Done when** Go and the bash agree on about 5 PRs, any difference is explained by D13 or the new labels, and the bash is deleted.
+
+### Stage 2: the loop, one PRD at a time
+
+1. Run the "Prove first" checks.
+2. **`claude-setup` PR**: `run.go`, `cmux.go`, `report.go`, and the agent changes.
+   - Start each agent with `cmux new-workspace --group … --cwd <worktree> --command "claude --agent <role> --session-id <uuid> --permission-mode auto …"`. FIX closes the old terminal and uses `claude --resume <uuid>`. Long prompts go in a file.
+   - Go creates the worktree. State (round, session ids) is saved in `~/.local/state/prflow/`. Only one run is active at a time.
+   - `agents/developer.md`, `code-reviewer.md`, `verifier.md` and `commands/verifier.md`: remove every step that branches, pushes, opens a PR, files the PRD, comments or sets a status, and replace them with "write the result file, run `prflow check`, stop". Add the four flag kinds, use the worktree they are given, and add `AskUserQuestion` to their `tools`, which they lack today.
+   - `commands/prd.md` and the two allow rules (see Starting a run). Remove the two allow rules that let agents post statuses and edit comments.
+   - `CLAUDE.md`: replace the PRD workflow with "when told to work on a PRD, run `prflow start N` and stop", and say that `--agent` sessions don't load `caveman`.
+   - `decide` reads the JSON results: agent flags, questions and rounds.
+3. **`buttercup` PR**: move the pinned SHA to the new version. Merge it before the first run, so Actions understands the JSON.
+
+**Done when** one small PRD goes from `/prd N` to merged or ready to merge, with a question answered, a fix-up round, and a stop and resume along the way.
+
+### Stage 3: parallel PRDs
+
+1. **`claude-setup` PR**: `lock.go`, and verdict reuse for PRs that fall behind (D11).
+   - Locks record the owning process, and a dead owner's lock is taken over. All resources needed are taken in one all-or-nothing request, so agents can't deadlock.
+   - `acquire` returns "still queued" before the Bash tool's 10-minute limit, and the agent calls it again. (Not `flock`: simulator work spans many MCP calls, so no single process holds it.)
+   - Add the lock steps to the developer agent. Go holds the locks for the verifier.
+2. **`buttercup` PR**: `verify.sh` and `.claude/hooks/stop-gate.sh` take the Supabase lock around reset and tests when `prflow` is installed. Move the pinned SHA.
+
+**Done when** two independent PRDs run at once and both finish without disturbing each other's database or simulator.
+
+Every `buttercup` PR here touches guardrail files, so Adam approves those edits and merges by hand.
+
+## Prove first (start of stage 2)
 
 1. A cmux-launched `claude --agent` session accepts `--session-id`, then `--resume` with a new prompt.
 2. A new worktree doesn't stop on Claude's folder-trust prompt. If it does, put worktrees under `.claude/worktrees/`.
@@ -155,12 +172,20 @@ If 1 fails, send the fix-up prompt to the open terminal with `cmux send`.
 
 ## Verification
 
-- `go test ./...`: one case per label and per merge blocker, plus stale SHA, untrusted comment author, renamed high-risk file, flag-only risk, malformed JSON, wrong role and dead lock owner.
-- `prflow decide <pr> --dry-run` against `DRY_RUN=1 .github/automerge.sh <pr>` on open PRs #70 and #71, plus throwaway canary PRs like those used for [50].
+**Stage 1**
+- `go test ./...`: one case per label and per merge blocker, plus stale SHA, untrusted comment author, renamed high-risk file and unreadable data.
+- `prflow decide <pr> --dry-run` against `DRY_RUN=1 .github/automerge.sh <pr>` on open PRs, plus throwaway canary PRs like those used for [50].
+
+**Stage 2**
+- `go test ./...`: flag-only risk, malformed JSON, wrong role, missing result file and used-up rounds.
 - In an agent session, `git push`, `gh pr create` and `gh pr comment` are refused.
-- Two `prflow lock acquire supabase` calls at once: the second waits, then gets the lock after the first is released or killed.
 - One small PRD end to end, started with `/prd N` from a Claude chat that is then closed. Check the cmux group, answer one question in the terminal, force one fix-up round, stop `prflow` mid-run and resume it.
+
+**Stage 3**
+- `go test ./...`: dead lock owner, and reuse against re-check when `main` moves.
+- Two `prflow lock acquire supabase` calls at once: the second waits, then gets the lock after the first is released or killed.
 - `scripts/checks/hooks-selftest.sh` after the `stop-gate.sh` change.
+- Two independent PRDs at once.
 
 ## Known limits
 
@@ -168,5 +193,5 @@ If 1 fails, send the fix-up prompt to the open terminal with `cmux send`.
 - `caffeinate` stops idle sleep, but closing the lid can still pause the loop. Labels and merging keep working.
 - Verdicts are posted with Adam's GitHub login, as today. `prflow` checks their shape, not whether the agent was right.
 - Reused verdicts (D11) rely on CI to catch breakage between PRs that share no files.
-- The Supabase and simulator queue limits real parallel speed.
+- From stage 3, the Supabase and simulator queue limits real parallel speed.
 - No token budget: `--max-budget-usd` only works with `claude --print`, and these are interactive sessions. The 3-round limit is the brake.
