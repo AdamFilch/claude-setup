@@ -11,3 +11,4 @@ Lauren Tan is top down
 - [ ] Optimize current workflow to be least hands on
 - [ ] Learn about skill evaluation/harness evaluation methods such as doctor prompt audit
 - [ ] Can we automize the PR creation using python scripts, like automatically adding the Title, Verifier Comment, Code Reviewer Comment, Tags, 
+- [ ] Check what goes on in swift/checks/$c.sh and .swiftlint-baseline.json

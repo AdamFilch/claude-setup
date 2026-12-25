@@ -101,6 +101,15 @@
                 <mxCell id="TK1IRbdCUPP_l25n2YBK-28" parent="1" style="whiteSpace=wrap;html=1;" value="No warnings no errors all green" vertex="1">
                     <mxGeometry height="60" width="120" x="100" y="660" as="geometry"/>
                 </mxCell>
+                <mxCell id="lXKP4JhVcADaHUurrW1c-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Must update the hooks for blocking changees and writes to settings/guard rails or claude setup (skills, agents, commands, etc" vertex="1">
+                    <mxGeometry height="30" width="400" x="710" y="700" as="geometry"/>
+                </mxCell>
+                <mxCell id="lXKP4JhVcADaHUurrW1c-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Rule based automation" vertex="1">
+                    <mxGeometry height="30" width="280" x="700" y="780" as="geometry"/>
+                </mxCell>
+                <mxCell id="lXKP4JhVcADaHUurrW1c-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Text" vertex="1">
+                    <mxGeometry height="30" width="60" x="810" y="830" as="geometry"/>
+                </mxCell>
             </root>
         </mxGraphModel>
     </diagram>

@@ -1,0 +1,16 @@
+:root{--page:#F6F6F4;--field:#22313F;--field-ink:#FFFFFF;--canvas:#F6F6F4;--surface:#FFFFFF;--ink:#1C1C1E;--soft:#5C5C61;--line:#DDDDE0;--brand:#22313F;--accent:#C2571A;--text:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--title:var(--text);--title-weight:700}
+.ph h1,.ph h2,.ph h3,.ph p{margin:0}
+.ph h1{font:700 calc(30px*var(--k))/1.2 var(--title)}
+.ph h2,.ph h3{font:600 calc(18px*var(--k))/1.3 var(--title)}
+.soft{color:var(--soft);font-size:calc(14px*var(--k))}
+.c{display:flex;flex-direction:column;gap:16px}
+.card{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.btn{width:100%;min-height:48px;padding:10px 16px;border-radius:10px;border:1px solid var(--brand);background:var(--brand);color:#fff;font-weight:600}
+.btn.alt{background:var(--surface);color:var(--brand);border-color:var(--line)}
+.btn:active,.card:active{opacity:.75}
+.f{display:flex;flex-direction:column;gap:6px;font-weight:500}
+.f input{min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:11px 14px;font-size:16px}
+.er{color:#B71C1C;font-size:14px}
+.tabs{position:absolute;left:28px;right:28px;bottom:26px;z-index:8;display:flex;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px}
+.tabs button{flex:1;height:48px;border:0;background:none;border-radius:999px;color:var(--soft);font-weight:600;font-size:14px}
+.tabs button[aria-current]{background:var(--brand);color:#fff}
