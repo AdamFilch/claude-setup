@@ -12,3 +12,8 @@ Lauren Tan is top down
 - [ ] Learn about skill evaluation/harness evaluation methods such as doctor prompt audit
 - [ ] Can we automize the PR creation using python scripts, like automatically adding the Title, Verifier Comment, Code Reviewer Comment, Tags, 
 - [ ] Check what goes on in swift/checks/$c.sh and .swiftlint-baseline.json
+- [ ] Make any kind of research or planning or thinking to use High or Xhigh effort
+- [ ] Every round of fixes there is a plan first before it works on the 
+- [ ] Learn about the different efforts and models of Claude and see where it can be used in the workflow. Not all models and efforts are needed in workflow
+- [ ] For automerge there is no mention what is missing (Verifier and Code Review) to indicate it is valid for automerge
+- [ ] Also needs to be explained how automerge even works how does it know the status of code-review and verifier
